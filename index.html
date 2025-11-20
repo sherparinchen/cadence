@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The Candence Club — Dong-Eui Canvas & Chords</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mobile-first, standard (light) theme with blue accents for nav & headings */
+:root{
+  --bg:#f6f8fb;
+  --panel:#ffffff;
+  --muted:#6b7280;
+  --text:#0f1724;
+  --accent:#2563eb; /* blue accent */
+  --glass:rgba(15,23,36,0.02);
+  --radius:12px;
+  --max-w:1100px;
+  --gap:12px;
+  --ff: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  --shadow: 0 6px 18px rgba(15,23,36,0.06);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--ff);
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.4;
+  -webkit-text-size-adjust:100%;
+}
+
+/* layout */
+.container{max-width:var(--max-w);margin:0 auto;padding:16px;}
+.header-wrap{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,rgba(255,255,255,0.7),rgba(255,255,255,0.85));backdrop-filter:blur(6px);border-bottom:1px solid rgba(15,23,36,0.06);}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);padding:12px 8px;}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:36px; /* Reduced from 46px */
+  height:36px; /* Reduced from 46px */
+  border-radius:8px;
+  background:var(--accent);
+  color:white;
+  font-weight:700;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  flex-shrink: 0; /* Prevent logo from shrinking */
+}
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.site-title{font-weight:700;font-size:16px}
+.site-sub{font-size:12px;color:var(--muted)}
+
+/* nav links */
+.menu{display:flex;gap:10px;align-items:center}
+.menu a{padding:8px 10px;border-radius:8px;color:var(--text);text-decoration:none;font-weight:600}
+.menu a:hover{background:var(--glass)}
+.cta{background:var(--accent);color:white;padding:8px 12px;border-radius:8px;font-weight:700;border:0}
+.menu-toggle{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:8px;border:1px solid rgba(15,23,36,0.06);background:transparent}
+
+/* hero & content */
+.hero{display:grid;gap:var(--gap);padding:18px 0}
+.hero-inner{background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:12px}
+.title{font-size:20px;font-weight:800;color:var(--accent)}
+.lead{color:var(--muted);font-size:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:10px 12px;border-radius:8px;border:1px solid rgba(15,23,36,0.06);background:transparent;font-weight:700;color:var(--text)}
+.card{background:var(--panel);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);border:1px solid rgba(15,23,36,0.04)}
+
+/* grid layout */
+.main-grid{display:grid;gap:var(--gap)}
+.two-column{display:grid;gap:var(--gap)}
+.article h1{margin:0 0 8px;font-size:20px;color:var(--accent)}
+.meta{color:var(--muted);font-size:13px;margin-bottom:12px}
+.article p{margin:0 0 12px;color:var(--text)}
+
+/* gallery */
+.gallery{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.thumb{aspect-ratio:1/1;border-radius:10px;background:linear-gradient(180deg,#f0f4ff,#eef2ff);display:grid;place-items:center;color:var(--accent);font-weight:700;cursor:pointer;overflow:hidden;border:1px solid rgba(15,23,36,0.03)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* forms */
+input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(15,23,36,0.08);background:transparent;color:var(--text);font-size:14px}
+.footer{margin-top:20px;color:var(--muted);text-align:center;font-size:13px}
+
+/* lightbox & toast */
+.lightbox{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:200}
+.lightbox.show{display:flex}
+.lightbox img{max-width:92vw;max-height:86vh;border-radius:8px;box-shadow:0 12px 34px rgba(2,6,23,0.6)}
+.toast{position:fixed;right:16px;bottom:16px;padding:10px 14px;border-radius:10px;background:#111827;color:white;z-index:220;display:none}
+
+/* utility */
+.hidden{display:none}
+.muted{color:var(--muted)}
+.center{display:grid;place-items:center}
+
+/* focus states for accessibility */
+a:focus,button:focus,input:focus,textarea:focus{outline:3px solid rgba(37,99,235,0.12);outline-offset:2px}
+
+/* responsive breakpoints (tablet and up) */
+@media(min-width:720px){
+  .hero{grid-template-columns:1fr 340px;align-items:start}
+  .two-column{grid-template-columns:1fr 340px}
+  .nav .menu{display:flex}
+  .menu-toggle{display:none}
+  .main-grid{grid-template-columns:1fr 340px}
+}
+
+/* larger screens */
+@media(min-width:1100px){
+  .container{padding:24px}
+  .title{font-size:22px}
+}
+
+/* very small screens tweaks */
+@media(max-width:420px){
+  .logo{
+    width:32px; /* Even smaller on very small screens */
+    height:32px;
+  }
+  .title{font-size:18px}
+  .hero-inner{padding:12px}
+  .menu a{font-size:14px}
+  .brand {
+    gap: 8px; /* Reduce gap on small screens */
+  }
+  .site-title {
+    font-size: 14px; /* Slightly smaller title */
+  }
+  .site-sub {
+    font-size: 11px; /* Slightly smaller subtitle */
+  }
+}
+
+/* Mobile menu improvements */
+#mobileMenu {
+  border-top:1px solid rgba(15,23,36,0.04);
+  background: var(--panel);
+}
+
+#mobileMenu .container {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:12px 16px;
+}
+
+#mobileMenu a {
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+#mobileMenu a:hover {
+  background: var(--glass);
+}
+</style>
+</head>
+<body>
+<header class="header-wrap">
+  <div class="container nav" role="navigation" aria-label="Main navigation">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <img src="images/logo1.png" alt="Candence Club logo">
+      </div>
+      <div>
+        <div class="site-title">The Candence Club</div>
+        <div class="site-sub">Dong-Eui Canvas & Chords</div>
+      </div>
+    </div>
+
+    <nav class="menu" id="mainMenu">
+      <a href="#events">Events</a>
+      <a href="#article">Article</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#join" class="cta">Join</a>
+    </nav>
+
+    <button id="menuBtn" class="menu-toggle" aria-controls="mobileMenu" aria-expanded="false" aria-label="Toggle menu">☰</button>
+  </div>
+
+  <div id="mobileMenu" class="hidden">
+    <div class="container">
+      <a href="#events">Events</a>
+      <a href="#article">Article</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#join" class="cta">Join</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero main-grid" aria-labelledby="heroTitle">
+    <div class="hero-inner">
+      <div>
+        <div id="heroTitle" class="title">The Candence Club — Canvas & Chords</div>
+        <p class="lead">A welcoming space where music and art bring international and local students together.</p>
+      </div>
+
+      <div class="actions" style="margin-top:6px">
+        <button class="btn" onclick="scrollToSection('events')">Upcoming Events</button>
+        <button class="btn" onclick="scrollToSection('article')">Event Recap</button>
+        <button class="btn" onclick="scrollToSection('gallery')">Gallery</button>
+      </div>
+    </div>
+
+    <aside class="card">
+      <h3 style="margin:0 0 10px">Quick Signup</h3>
+      <form id="miniForm" onsubmit="handleMiniSignup(event)">
+        <label class="muted" style="font-size:13px;margin-bottom:6px;display:block">Name</label>
+        <input name="name" placeholder="Your name" required>
+        <label class="muted" style="font-size:13px;margin-top:8px;display:block">Email (optional)</label>
+        <input name="email" type="email" placeholder="you@example.com">
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="cta" type="submit">Sign up</button>
+          <button type="button" class="btn" onclick="downloadInfo()">Download Info</button>
+        </div>
+      </form>
+    </aside>
+  </section>
+
+  <section id="events" class="two-column" style="margin-top:18px">
+    <div>
+      <h2 style="color:var(--accent);margin:0 0 12px">Upcoming Events</h2>
+
+      <article class="card article" style="margin-bottom:12px">
+        <h1 style="margin:0 0 6px">Open Mic Night — Nov 30</h1>
+        <div class="meta">Gaya Campus — 6:30 PM</div>
+        <p>Join us for music, food and community. All levels welcome.</p>
+      </article>
+
+      <section id="article" style="margin-top:6px">
+        <h2 style="color:var(--accent);margin:12px 0">Event Recap: November 20, 2025</h2>
+        <article class="card article">
+          <h1>Candence Club — A Day of Music, Art and Community</h1>
+          <div class="meta">November 20, 2025 — Dong-Eui University, Gaya Campus</div>
+          <p>We organized a vibrant club activity with music, art and friendly competition. Members prepared decorations, games and giveaways; the jam session was the highlight.</p>
+
+          <h3 style="color:var(--accent)">Preparation & Teamwork</h3>
+          <p class="muted">Members visited local stores, prepared materials and coordinated logistics to ensure a smooth event.</p>
+
+          <div class="gallery" style="margin-top:8px">
+            <div class="thumb" data-caption="01 - Daiso Trip"><img src="images/1.webp" alt="Daiso Trip"></div>
+            <div class="thumb" data-caption="02 - Planning"><img src="images/2.webp" alt="Planning"></div>
+            <div class="thumb" data-caption="03 - Prizes"><img src="images/3.webp" alt="Prizes"></div>
+            <div class="thumb" data-caption="04 - Decor"><img src="images/4.webp" alt="Decor"></div>
+            <div class="thumb" data-caption="05 - Jam Session"><img src="images/5.jpeg" alt="Jam Session"></div>
+            <div class="thumb" data-caption="06 - Group Photo"><img src="images/6.webp" alt="Group Photo"></div>
+            <div class="thumb" data-caption="07 - Performers"><img src="images/7.webp" alt="Performers"></div>
+            <div class="thumb" data-caption="08 - Audience"><img src="images/8.jpeg" alt="Audience"></div>
+            <div class="thumb" data-caption="09 - Art Display"><img src="images/9.webp" alt="Art Display"></div>
+            <div class="thumb" data-caption="10 - Mini Games"><img src="images/10.webp" alt="Mini Games"></div>
+            <div class="thumb" data-caption="11 - Setup"><img src="images/11.webp" alt="Setup"></div>
+            <div class="thumb" data-caption="12 - Soundcheck"><img src="images/12.webp" alt="Soundcheck"></div>
+            <div class="thumb" data-caption="13 - Snacks"><img src="images/13.webp" alt="Snacks"></div>
+            <div class="thumb" data-caption="14 - Volunteers"><img src="images/14.webp" alt="Volunteers"></div>
+            <div class="thumb" data-caption="15 - Farewell"><img src="images/15.webp" alt="Farewell"></div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <aside class="card">
+      <h3 style="margin-top:0;color:var(--accent)">Get Involved</h3>
+      <p class="muted">We need volunteers for stage, media and logistics. Join us to help run future events.</p>
+      <button class="btn" onclick="scrollToSection('join')">Volunteer</button>
+    </aside>
+  </section>
+
+  <section id="gallery" style="margin-top:18px">
+    <h2 style="color:var(--accent);margin:0 0 12px">Gallery</h2>
+    <div class="gallery" aria-live="polite">
+      <div class="thumb" data-caption="01 - Jam ’24"><img src="images/1.webp" alt="Jam ’24"></div>
+      <div class="thumb" data-caption="02 - Mural"><img src="images/2.webp" alt="Mural"></div>
+      <div class="thumb" data-caption="03 - Daiso Trip"><img src="images/3.webp" alt="Daiso Trip"></div>
+      <div class="thumb" data-caption="04 - Open Mic"><img src="images/4.webp" alt="Open Mic"></div>
+      <div class="thumb" data-caption="05 - Practice"><img src="images/5.jpeg" alt="Practice"></div>
+      <div class="thumb" data-caption="06 - Giving"><img src="images/6.webp" alt="Giving"></div>
+      <div class="thumb" data-caption="07 - Performers"><img src="images/7.webp" alt="Performers"></div>
+      <div class="thumb" data-caption="08 - Audience"><img src="images/8.jpeg" alt="Audience"></div>
+      <div class="thumb" data-caption="09 - Art Display"><img src="images/9.webp" alt="Art Display"></div>
+      <div class="thumb" data-caption="10 - Mini Games"><img src="images/10.webp" alt="Mini Games"></div>
+      <div class="thumb" data-caption="11 - Setup"><img src="images/11.webp" alt="Setup"></div>
+      <div class="thumb" data-caption="12 - Soundcheck"><img src="images/12.webp" alt="Soundcheck"></div>
+      <div class="thumb" data-caption="13 - Snacks"><img src="images/13.webp" alt="Snacks"></div>
+      <div class="thumb" data-caption="14 - Volunteers"><img src="images/14.webp" alt="Volunteers"></div>
+      <div class="thumb" data-caption="15 - Farewell"><img src="images/15.webp" alt="Farewell"></div>
+    </div>
+    <p class="muted" style="margin-top:8px">Tip: tap thumbnails to preview.</p>
+  </section>
+
+  <section id="join" style="margin-top:18px">
+    <h2 style="color:var(--accent);margin:0 0 12px">Become a Member</h2>
+    <div class="card">
+      <form id="joinForm" onsubmit="handleJoin(event)">
+        <label class="muted" style="font-size:13px;display:block">Full name</label>
+        <input name="fullname" placeholder="Full name" required>
+        <label class="muted" style="font-size:13px;display:block;margin-top:8px">Student ID</label>
+        <input name="studentid" placeholder="Student ID">
+        <label class="muted" style="font-size:13px;display:block;margin-top:8px">Email</label>
+        <input
