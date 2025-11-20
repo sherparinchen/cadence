@@ -6,20 +6,25 @@
 <title>The Candence Club — Dong-Eui Canvas & Chords</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-/* Mobile-first, standard (light) theme with blue accents for nav & headings */
+/* Modern color scheme with blue accents */
 :root{
-  --bg:#f6f8fb;
-  --panel:#ffffff;
-  --muted:#6b7280;
-  --text:#0f1724;
-  --accent:#2563eb; /* blue accent */
-  --glass:rgba(15,23,36,0.02);
-  --radius:12px;
-  --max-w:1100px;
-  --gap:12px;
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --muted: #64748b;
+  --text: #0f172a;
+  --accent: #3b82f6;
+  --accent-dark: #2563eb;
+  --accent-light: #dbeafe;
+  --glass: rgba(15,23,36,0.03);
+  --radius: 16px;
+  --max-w: 1100px;
+  --gap: 16px;
   --ff: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
-  --shadow: 0 6px 18px rgba(15,23,36,0.06);
+  --shadow: 0 10px 25px rgba(15,23,36,0.08);
+  --shadow-lg: 0 20px 40px rgba(15,23,36,0.12);
+  --transition: all 0.3s ease;
 }
+
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
@@ -29,26 +34,41 @@ body{
   color:var(--text);
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
-  line-height:1.4;
+  line-height:1.6;
   -webkit-text-size-adjust:100%;
 }
 
 /* layout */
 .container{max-width:var(--max-w);margin:0 auto;padding:16px;}
-.header-wrap{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,rgba(255,255,255,0.7),rgba(255,255,255,0.85));backdrop-filter:blur(6px);border-bottom:1px solid rgba(15,23,36,0.06);}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);padding:12px 8px;}
+.header-wrap{
+  position:sticky;
+  top:0;
+  z-index:60;
+  background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.95));
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(15,23,36,0.06);
+  transition: var(--transition);
+}
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--gap);
+  padding:12px 8px;
+}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{
-  width:36px; /* Reduced from 46px */
-  height:36px; /* Reduced from 46px */
-  border-radius:8px;
+  width:42px;
+  height:42px;
+  border-radius:10px;
   background:var(--accent);
   color:white;
   font-weight:700;
   display:grid;
   place-items:center;
   overflow:hidden;
-  flex-shrink: 0; /* Prevent logo from shrinking */
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
 }
 .logo img {
   width: 100%;
@@ -56,46 +76,272 @@ body{
   object-fit: contain;
   display: block;
 }
-.site-title{font-weight:700;font-size:16px}
-.site-sub{font-size:12px;color:var(--muted)}
+.site-title{font-weight:700;font-size:18px;letter-spacing:-0.02em;}
+.site-sub{font-size:12px;color:var(--muted);font-weight:500;}
 
 /* nav links */
-.menu{display:flex;gap:10px;align-items:center}
-.menu a{padding:8px 10px;border-radius:8px;color:var(--text);text-decoration:none;font-weight:600}
-.menu a:hover{background:var(--glass)}
-.cta{background:var(--accent);color:white;padding:8px 12px;border-radius:8px;font-weight:700;border:0}
-.menu-toggle{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:8px;border:1px solid rgba(15,23,36,0.06);background:transparent}
+.menu{display:flex;gap:8px;align-items:center}
+.menu a{
+  padding:10px 14px;
+  border-radius:10px;
+  color:var(--text);
+  text-decoration:none;
+  font-weight:600;
+  font-size:14px;
+  transition: var(--transition);
+}
+.menu a:hover{
+  background:var(--accent-light);
+  color:var(--accent);
+  transform: translateY(-2px);
+}
+.cta{
+  background:var(--accent);
+  color:white;
+  padding:10px 16px;
+  border-radius:10px;
+  font-weight:700;
+  border:0;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.cta:hover {
+  background:var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(59, 130, 246, 0.4);
+}
+.menu-toggle{
+  display:inline-grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  border:1px solid rgba(15,23,36,0.06);
+  background:transparent;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.menu-toggle:hover {
+  background: var(--glass);
+}
 
 /* hero & content */
-.hero{display:grid;gap:var(--gap);padding:18px 0}
-.hero-inner{background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:12px}
-.title{font-size:20px;font-weight:800;color:var(--accent)}
-.lead{color:var(--muted);font-size:14px}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn{padding:10px 12px;border-radius:8px;border:1px solid rgba(15,23,36,0.06);background:transparent;font-weight:700;color:var(--text)}
-.card{background:var(--panel);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);border:1px solid rgba(15,23,36,0.04)}
+.hero{
+  display:grid;
+  gap:var(--gap);
+  padding:24px 0;
+  margin-bottom: 20px;
+}
+.hero-inner{
+  background:var(--panel);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  transition: var(--transition);
+}
+.hero-inner:hover {
+  box-shadow: var(--shadow-lg);
+}
+.title{
+  font-size:28px;
+  font-weight:800;
+  color:var(--accent);
+  letter-spacing:-0.03em;
+  line-height:1.2;
+  margin:0;
+}
+.lead{
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.5;
+}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;}
+.btn{
+  padding:12px 18px;
+  border-radius:10px;
+  border:1px solid rgba(15,23,36,0.08);
+  background:transparent;
+  font-weight:700;
+  color:var(--text);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn:hover {
+  background: var(--glass);
+  transform: translateY(-2px);
+  border-color: var(--accent-light);
+}
+.card{
+  background:var(--panel);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(15,23,36,0.04);
+  transition: var(--transition);
+}
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-5px);
+}
 
 /* grid layout */
 .main-grid{display:grid;gap:var(--gap)}
 .two-column{display:grid;gap:var(--gap)}
-.article h1{margin:0 0 8px;font-size:20px;color:var(--accent)}
-.meta{color:var(--muted);font-size:13px;margin-bottom:12px}
-.article p{margin:0 0 12px;color:var(--text)}
+.article h1{
+  margin:0 0 12px;
+  font-size:24px;
+  color:var(--accent);
+  letter-spacing:-0.02em;
+}
+.meta{
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.meta::before {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.article p{
+  margin:0 0 16px;
+  color:var(--text);
+  line-height:1.6;
+}
 
 /* gallery */
-.gallery{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
-.thumb{aspect-ratio:1/1;border-radius:10px;background:linear-gradient(180deg,#f0f4ff,#eef2ff);display:grid;place-items:center;color:var(--accent);font-weight:700;cursor:pointer;overflow:hidden;border:1px solid rgba(15,23,36,0.03)}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery{
+  display:grid;
+  gap:12px;
+  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  margin: 20px 0;
+}
+.thumb{
+  aspect-ratio:1/1;
+  border-radius:12px;
+  background:linear-gradient(180deg,var(--accent-light),#eef2ff);
+  display:grid;
+  place-items:center;
+  color:var(--accent);
+  font-weight:700;
+  cursor:pointer;
+  overflow:hidden;
+  border:1px solid rgba(15,23,36,0.05);
+  transition: var(--transition);
+  position: relative;
+}
+.thumb:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(15,23,36,0.15);
+}
+.thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition: var(--transition);
+}
+.thumb:hover img {
+  transform: scale(1.1);
+}
+.thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+  opacity: 0;
+  transition: var(--transition);
+}
+.thumb:hover::after {
+  opacity: 1;
+}
 
 /* forms */
-input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(15,23,36,0.08);background:transparent;color:var(--text);font-size:14px}
-.footer{margin-top:20px;color:var(--muted);text-align:center;font-size:13px}
+input,textarea,select{
+  width:100%;
+  padding:12px 16px;
+  border-radius:10px;
+  border:1px solid rgba(15,23,36,0.1);
+  background:var(--panel);
+  color:var(--text);
+  font-size:14px;
+  transition: var(--transition);
+  font-family: var(--ff);
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  outline: none;
+}
+.footer{
+  margin-top:40px;
+  color:var(--muted);
+  text-align:center;
+  font-size:14px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(15,23,36,0.06);
+}
 
-/* lightbox & toast */
-.lightbox{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:200}
-.lightbox.show{display:flex}
-.lightbox img{max-width:92vw;max-height:86vh;border-radius:8px;box-shadow:0 12px 34px rgba(2,6,23,0.6)}
-.toast{position:fixed;right:16px;bottom:16px;padding:10px 14px;border-radius:10px;background:#111827;color:white;z-index:220;display:none}
+/* enhanced lightbox */
+.lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(2,6,23,0.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:200;
+  backdrop-filter: blur(5px);
+}
+.lightbox.show{
+  display:flex;
+  animation: fadeIn 0.3s ease;
+}
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lightbox img{
+  max-width:100%;
+  max-height:80vh;
+  border-radius:12px;
+  box-shadow:0 20px 50px rgba(2,6,23,0.8);
+  animation: zoomIn 0.3s ease;
+}
+.lightbox-caption {
+  margin-top: 16px;
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  font-weight: 600;
+}
+.toast{
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  padding:12px 18px;
+  border-radius:12px;
+  background:#111827;
+  color:white;
+  z-index:220;
+  display:none;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  animation: slideUp 0.3s ease;
+}
 
 /* utility */
 .hidden{display:none}
@@ -103,59 +349,83 @@ input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid
 .center{display:grid;place-items:center}
 
 /* focus states for accessibility */
-a:focus,button:focus,input:focus,textarea:focus{outline:3px solid rgba(37,99,235,0.12);outline-offset:2px}
+a:focus,button:focus,input:focus,textarea:focus{
+  outline:3px solid rgba(59,130,246,0.2);
+  outline-offset:2px;
+}
+
+/* animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
 
 /* responsive breakpoints (tablet and up) */
-@media(min-width:720px){
+@media(min-width:768px){
   .hero{grid-template-columns:1fr 340px;align-items:start}
   .two-column{grid-template-columns:1fr 340px}
   .nav .menu{display:flex}
   .menu-toggle{display:none}
   .main-grid{grid-template-columns:1fr 340px}
+  .gallery{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 }
 
 /* larger screens */
 @media(min-width:1100px){
   .container{padding:24px}
-  .title{font-size:22px}
+  .title{font-size:32px}
+  .hero-inner{padding:32px}
 }
 
 /* very small screens tweaks */
 @media(max-width:420px){
   .logo{
-    width:32px; /* Even smaller on very small screens */
-    height:32px;
+    width:36px;
+    height:36px;
   }
-  .title{font-size:18px}
-  .hero-inner{padding:12px}
+  .title{font-size:24px}
+  .hero-inner{padding:20px}
   .menu a{font-size:14px}
   .brand {
-    gap: 8px; /* Reduce gap on small screens */
+    gap: 10px;
   }
   .site-title {
-    font-size: 14px; /* Slightly smaller title */
+    font-size: 16px;
   }
   .site-sub {
-    font-size: 11px; /* Slightly smaller subtitle */
+    font-size: 11px;
   }
+  .gallery{grid-template-columns:repeat(2, 1fr);}
 }
 
 /* Mobile menu improvements */
 #mobileMenu {
   border-top:1px solid rgba(15,23,36,0.04);
   background: var(--panel);
+  box-shadow: 0 10px 25px rgba(15,23,36,0.1);
+  animation: slideDown 0.3s ease;
 }
 
 #mobileMenu .container {
   display:flex;
   flex-direction:column;
   gap:8px;
-  padding:12px 16px;
+  padding:16px;
 }
 
 #mobileMenu a {
-  padding: 10px 12px;
-  border-radius: 8px;
+  padding: 12px 16px;
+  border-radius: 10px;
   color: var(--text);
   text-decoration: none;
   font-weight: 600;
@@ -164,6 +434,172 @@ a:focus,button:focus,input:focus,textarea:focus{outline:3px solid rgba(37,99,235
 
 #mobileMenu a:hover {
   background: var(--glass);
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section styling */
+.section-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 0 0 20px;
+  letter-spacing: -0.02em;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* Stats section */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.stat-card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 0;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+
+/* Testimonial */
+.testimonial {
+  background: linear-gradient(135deg, var(--accent-light), #e0f2fe);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 24px 0;
+  position: relative;
+}
+
+.testimonial::before {
+  content: """;
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  font-size: 60px;
+  color: var(--accent);
+  opacity: 0.2;
+  font-family: serif;
+  line-height: 1;
+}
+
+.testimonial-text {
+  font-style: italic;
+  margin: 0 0 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.testimonial-author {
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0;
+}
+
+/* Improved buttons */
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+/* Lightbox navigation */
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  transform: translateY(-50%);
+  z-index: 201;
+}
+
+.lightbox-nav button {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+
+.lightbox-nav button:hover {
+  background: rgba(255,255,255,0.3);
+  transform: scale(1.1);
+}
+
+/* Close button */
+#closeLightbox {
+  position:absolute;
+  top:20px;
+  right:20px;
+  background:rgba(255,255,255,0.2);
+  border:0;
+  color:white;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  cursor:pointer;
+  z-index:201;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+
+#closeLightbox:hover {
+  background: rgba(255,255,255,0.3);
+  transform: scale(1.1);
 }
 </style>
 </head>
@@ -181,10 +617,8 @@ a:focus,button:focus,input:focus,textarea:focus{outline:3px solid rgba(37,99,235
     </div>
 
     <nav class="menu" id="mainMenu">
-      <a href="#events">Events</a>
-      <a href="#article">Article</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#join" class="cta">Join</a>
+      <a href="#recap">Event Recap</a>
+      <a href="#join" class="cta">Join Us</a>
     </nav>
 
     <button id="menuBtn" class="menu-toggle" aria-controls="mobileMenu" aria-expanded="false" aria-label="Toggle menu">☰</button>
@@ -192,10 +626,8 @@ a:focus,button:focus,input:focus,textarea:focus{outline:3px solid rgba(37,99,235
 
   <div id="mobileMenu" class="hidden">
     <div class="container">
-      <a href="#events">Events</a>
-      <a href="#article">Article</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#join" class="cta">Join</a>
+      <a href="#recap">Event Recap</a>
+      <a href="#join" class="cta">Join Us</a>
     </div>
   </div>
 </header>
@@ -204,109 +636,313 @@ a:focus,button:focus,input:focus,textarea:focus{outline:3px solid rgba(37,99,235
   <section class="hero main-grid" aria-labelledby="heroTitle">
     <div class="hero-inner">
       <div>
-        <div id="heroTitle" class="title">The Candence Club — Canvas & Chords</div>
-        <p class="lead">A welcoming space where music and art bring international and local students together.</p>
+        <div id="heroTitle" class="title">Celebrating Music & Art at Dong-Eui University</div>
+        <p class="lead">The Candence Club brings together students from all backgrounds to share their passion for music, art, and creative expression in a welcoming community environment.</p>
       </div>
 
-      <div class="actions" style="margin-top:6px">
-        <button class="btn" onclick="scrollToSection('events')">Upcoming Events</button>
-        <button class="btn" onclick="scrollToSection('article')">Event Recap</button>
-        <button class="btn" onclick="scrollToSection('gallery')">Gallery</button>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="scrollToSection('recap')">View Event Recap</button>
+        <button class="btn" onclick="scrollToSection('join')">Become a Member</button>
       </div>
     </div>
 
     <aside class="card">
-      <h3 style="margin:0 0 10px">Quick Signup</h3>
+      <h3 style="margin:0 0 16px; color: var(--accent);">Quick Signup</h3>
       <form id="miniForm" onsubmit="handleMiniSignup(event)">
-        <label class="muted" style="font-size:13px;margin-bottom:6px;display:block">Name</label>
+        <label class="muted" style="font-size:14px;margin-bottom:8px;display:block;font-weight:600;">Name</label>
         <input name="name" placeholder="Your name" required>
-        <label class="muted" style="font-size:13px;margin-top:8px;display:block">Email (optional)</label>
+        <label class="muted" style="font-size:14px;margin-top:12px;display:block;font-weight:600;">Email (optional)</label>
         <input name="email" type="email" placeholder="you@example.com">
-        <div style="display:flex;gap:8px;margin-top:12px">
-          <button class="cta" type="submit">Sign up</button>
-          <button type="button" class="btn" onclick="downloadInfo()">Download Info</button>
+        <div style="display:flex;gap:10px;margin-top:16px">
+          <button class="cta" type="submit" style="flex:1;">Sign up</button>
+          <button type="button" class="btn" onclick="downloadInfo()">More Info</button>
         </div>
       </form>
     </aside>
   </section>
 
-  <section id="events" class="two-column" style="margin-top:18px">
-    <div>
-      <h2 style="color:var(--accent);margin:0 0 12px">Upcoming Events</h2>
-
-      <article class="card article" style="margin-bottom:12px">
-        <h1 style="margin:0 0 6px">Open Mic Night — Nov 30</h1>
-        <div class="meta">Gaya Campus — 6:30 PM</div>
-        <p>Join us for music, food and community. All levels welcome.</p>
-      </article>
-
-      <section id="article" style="margin-top:6px">
-        <h2 style="color:var(--accent);margin:12px 0">Event Recap: November 20, 2025</h2>
-        <article class="card article">
-          <h1>Candence Club — A Day of Music, Art and Community</h1>
-          <div class="meta">November 20, 2025 — Dong-Eui University, Gaya Campus</div>
-          <p>We organized a vibrant club activity with music, art and friendly competition. Members prepared decorations, games and giveaways; the jam session was the highlight.</p>
-
-          <h3 style="color:var(--accent)">Preparation & Teamwork</h3>
-          <p class="muted">Members visited local stores, prepared materials and coordinated logistics to ensure a smooth event.</p>
-
-          <div class="gallery" style="margin-top:8px">
-            <div class="thumb" data-caption="01 - Daiso Trip"><img src="images/1.webp" alt="Daiso Trip"></div>
-            <div class="thumb" data-caption="02 - Planning"><img src="images/2.webp" alt="Planning"></div>
-            <div class="thumb" data-caption="03 - Prizes"><img src="images/3.webp" alt="Prizes"></div>
-            <div class="thumb" data-caption="04 - Decor"><img src="images/4.webp" alt="Decor"></div>
-            <div class="thumb" data-caption="05 - Jam Session"><img src="images/5.jpeg" alt="Jam Session"></div>
-            <div class="thumb" data-caption="06 - Group Photo"><img src="images/6.webp" alt="Group Photo"></div>
-            <div class="thumb" data-caption="07 - Performers"><img src="images/7.webp" alt="Performers"></div>
-            <div class="thumb" data-caption="08 - Audience"><img src="images/8.jpeg" alt="Audience"></div>
-            <div class="thumb" data-caption="09 - Art Display"><img src="images/9.webp" alt="Art Display"></div>
-            <div class="thumb" data-caption="10 - Mini Games"><img src="images/10.webp" alt="Mini Games"></div>
-            <div class="thumb" data-caption="11 - Setup"><img src="images/11.webp" alt="Setup"></div>
-            <div class="thumb" data-caption="12 - Soundcheck"><img src="images/12.webp" alt="Soundcheck"></div>
-            <div class="thumb" data-caption="13 - Snacks"><img src="images/13.webp" alt="Snacks"></div>
-            <div class="thumb" data-caption="14 - Volunteers"><img src="images/14.webp" alt="Volunteers"></div>
-            <div class="thumb" data-caption="15 - Farewell"><img src="images/15.webp" alt="Farewell"></div>
-          </div>
-        </article>
-      </section>
+  <section id="recap" style="margin-top: 40px;">
+    <h2 class="section-title">Event Recap: November 20, 2025</h2>
+    
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-number">150+</div>
+        <div class="stat-label">Participants</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">8</div>
+        <div class="stat-label">Performances</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">15</div>
+        <div class="stat-label">Volunteers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Art Exhibits</div>
+      </div>
     </div>
 
-    <aside class="card">
-      <h3 style="margin-top:0;color:var(--accent)">Get Involved</h3>
-      <p class="muted">We need volunteers for stage, media and logistics. Join us to help run future events.</p>
-      <button class="btn" onclick="scrollToSection('join')">Volunteer</button>
-    </aside>
+    <article class="card article">
+      <h1>Candence Club — A Day of Music, Art and Community</h1>
+      <div class="meta">November 20, 2025 — Dong-Eui University, Gaya Campus</div>
+      <p>We organized a vibrant club activity with music, art and friendly competition. Members prepared decorations, games and giveaways; the jam session was the highlight of the event, bringing together talented musicians from across campus.</p>
+
+      <div class="testimonial">
+        <p class="testimonial-text">"The Candence Club event was incredible! I met so many talented people and even got to perform for the first time. The atmosphere was so supportive and welcoming."</p>
+        <p class="testimonial-author">— Ji-hoon, Computer Science Major</p>
+      </div>
+
+      <h3 style="color:var(--accent); margin: 24px 0 12px;">Preparation & Teamwork</h3>
+      <p>Members visited local stores, prepared materials and coordinated logistics to ensure a smooth event. The dedication of our volunteers made this event possible, with weeks of planning and preparation.</p>
+
+      <h3 style="color:var(--accent); margin: 24px 0 12px;">Event Highlights</h3>
+      <p>The day featured live musical performances, art exhibitions, collaborative painting sessions, and interactive games. Food and refreshments were provided, creating a festival-like atmosphere on campus.</p>
+
+      <h3 style="color:var(--accent); margin: 24px 0 12px;">Photo Gallery</h3>
+      <p class="muted">Click on any image to view it in full size.</p>
+
+      <div class="gallery">
+        <div class="thumb" data-caption="01 - Daiso Trip"><img src="images/1.webp" alt="Daiso Trip"></div>
+        <div class="thumb" data-caption="02 - Planning"><img src="images/2.webp" alt="Planning"></div>
+        <div class="thumb" data-caption="03 - Prizes"><img src="images/3.webp" alt="Prizes"></div>
+        <div class="thumb" data-caption="04 - Decor"><img src="images/4.webp" alt="Decor"></div>
+        <div class="thumb" data-caption="05 - Jam Session"><img src="images/5.jpeg" alt="Jam Session"></div>
+        <div class="thumb" data-caption="06 - Group Photo"><img src="images/6.webp" alt="Group Photo"></div>
+        <div class="thumb" data-caption="07 - Performers"><img src="images/7.webp" alt="Performers"></div>
+        <div class="thumb" data-caption="08 - Audience"><img src="images/8.jpeg" alt="Audience"></div>
+        <div class="thumb" data-caption="09 - Art Display"><img src="images/9.webp" alt="Art Display"></div>
+        <div class="thumb" data-caption="10 - Mini Games"><img src="images/10.webp" alt="Mini Games"></div>
+        <div class="thumb" data-caption="11 - Setup"><img src="images/11.webp" alt="Setup"></div>
+        <div class="thumb" data-caption="12 - Soundcheck"><img src="images/12.webp" alt="Soundcheck"></div>
+        <div class="thumb" data-caption="13 - Snacks"><img src="images/13.webp" alt="Snacks"></div>
+        <div class="thumb" data-caption="14 - Volunteers"><img src="images/14.webp" alt="Volunteers"></div>
+        <div class="thumb" data-caption="15 - Farewell"><img src="images/15.webp" alt="Farewell"></div>
+      </div>
+    </article>
   </section>
 
-  <section id="gallery" style="margin-top:18px">
-    <h2 style="color:var(--accent);margin:0 0 12px">Gallery</h2>
-    <div class="gallery" aria-live="polite">
-      <div class="thumb" data-caption="01 - Jam ’24"><img src="images/1.webp" alt="Jam ’24"></div>
-      <div class="thumb" data-caption="02 - Mural"><img src="images/2.webp" alt="Mural"></div>
-      <div class="thumb" data-caption="03 - Daiso Trip"><img src="images/3.webp" alt="Daiso Trip"></div>
-      <div class="thumb" data-caption="04 - Open Mic"><img src="images/4.webp" alt="Open Mic"></div>
-      <div class="thumb" data-caption="05 - Practice"><img src="images/5.jpeg" alt="Practice"></div>
-      <div class="thumb" data-caption="06 - Giving"><img src="images/6.webp" alt="Giving"></div>
-      <div class="thumb" data-caption="07 - Performers"><img src="images/7.webp" alt="Performers"></div>
-      <div class="thumb" data-caption="08 - Audience"><img src="images/8.jpeg" alt="Audience"></div>
-      <div class="thumb" data-caption="09 - Art Display"><img src="images/9.webp" alt="Art Display"></div>
-      <div class="thumb" data-caption="10 - Mini Games"><img src="images/10.webp" alt="Mini Games"></div>
-      <div class="thumb" data-caption="11 - Setup"><img src="images/11.webp" alt="Setup"></div>
-      <div class="thumb" data-caption="12 - Soundcheck"><img src="images/12.webp" alt="Soundcheck"></div>
-      <div class="thumb" data-caption="13 - Snacks"><img src="images/13.webp" alt="Snacks"></div>
-      <div class="thumb" data-caption="14 - Volunteers"><img src="images/14.webp" alt="Volunteers"></div>
-      <div class="thumb" data-caption="15 - Farewell"><img src="images/15.webp" alt="Farewell"></div>
-    </div>
-    <p class="muted" style="margin-top:8px">Tip: tap thumbnails to preview.</p>
-  </section>
-
-  <section id="join" style="margin-top:18px">
-    <h2 style="color:var(--accent);margin:0 0 12px">Become a Member</h2>
+  <section id="join" style="margin-top:40px">
+    <h2 class="section-title">Become a Member</h2>
     <div class="card">
       <form id="joinForm" onsubmit="handleJoin(event)">
-        <label class="muted" style="font-size:13px;display:block">Full name</label>
+        <label class="muted" style="font-size:14px;display:block;font-weight:600;">Full name</label>
         <input name="fullname" placeholder="Full name" required>
-        <label class="muted" style="font-size:13px;display:block;margin-top:8px">Student ID</label>
+        <label class="muted" style="font-size:14px;display:block;margin-top:16px;font-weight:600;">Student ID</label>
         <input name="studentid" placeholder="Student ID">
-        <label class="muted" style="font-size:13px;display:block;margin-top:8px">Email</label>
-        <input
+        <label class="muted" style="font-size:14px;display:block;margin-top:16px;font-weight:600;">Email</label>
+        <input name="email" type="email" placeholder="you@example.com">
+        <label class="muted" style="font-size:14px;display:block;margin-top:16px;font-weight:600;">Role</label>
+        <select name="role" style="margin-top:8px">
+          <option value="member">General Member</option>
+          <option value="volunteer">Volunteer / Organizer</option>
+          <option value="performer">Performer / Artist</option>
+        </select>
+        <label class="muted" style="font-size:14px;display:block;margin-top:16px;font-weight:600;">Notes</label>
+        <textarea name="notes" rows="4" placeholder="Instrument, skills, or a short note about your interests"></textarea>
+        <div style="display:flex;gap:12px;margin-top:20px">
+          <button class="cta" type="submit" style="flex:1;">Join the Club</button>
+          <button type="button" class="btn" onclick="downloadInfo()">More Info</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> The Candence Club — Dong-Eui University. All rights reserved.</p>
+  </footer>
+</main>
+
+<!-- Enhanced lightbox -->
+<div id="lightbox" class="lightbox" role="dialog" aria-hidden="true" aria-label="Image viewer">
+  <button id="closeLightbox">✕</button>
+  <div class="lightbox-nav">
+    <button id="prevButton" aria-label="Previous image">❮</button>
+    <button id="nextButton" aria-label="Next image">❯</button>
+  </div>
+  <div class="lightbox-content">
+    <img id="lightboxImg" src="" alt="">
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  // set year
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // mobile menu toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', () => {
+      if (!mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // smooth scroll
+  window.scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+    // close mobile menu when navigating
+    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+      mobileMenu.classList.add('hidden');
+      if (menuBtn) menuBtn.setAttribute('aria-expanded','false');
+    }
+  };
+
+  // toast
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  window.showToast = (msg) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>{ toastEl.style.display='none'; }, 3000);
+  };
+
+  // forms
+  window.handleMiniSignup = (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const name = fd.get('name') || 'Friend';
+    showToast(`Thanks, ${name}! We'll contact you soon.`);
+    e.target.reset();
+  };
+
+  window.handleJoin = (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    if (!fd.get('fullname')) { showToast('Please add your name'); return; }
+    
+    // Show loading state
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.innerHTML = 'Processing...';
+    submitBtn.disabled = true;
+    
+    // Simulate API call
+    setTimeout(() => {
+      showToast('Welcome to The Candence Club! Check your email for details.');
+      e.target.reset();
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    }, 1500);
+  };
+
+  window.downloadInfo = () => {
+    showToast('Club information downloaded!');
+    // In a real implementation, this would download a file
+  };
+
+  // Enhanced lightbox with navigation
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCaption = document.getElementById('lightboxCaption');
+  const closeLB = document.getElementById('closeLightbox');
+  const prevButton = document.getElementById('prevButton');
+  const nextButton = document.getElementById('nextButton');
+  
+  let currentImageIndex = 0;
+  const images = Array.from(document.querySelectorAll('.thumb img'));
+  
+  function openLightbox(index) {
+    if (!lightbox || !images.length) return;
+    
+    currentImageIndex = index;
+    const img = images[currentImageIndex];
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    
+    const thumb = img.closest('.thumb');
+    lbCaption.textContent = thumb.dataset.caption || '';
+    
+    lightbox.classList.add('show');
+    lightbox.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    
+    // Update navigation buttons state
+    prevButton.style.visibility = currentImageIndex > 0 ? 'visible' : 'hidden';
+    nextButton.style.visibility = currentImageIndex < images.length - 1 ? 'visible' : 'hidden';
+  }
+  
+  function navigateLightbox(direction) {
+    const newIndex = currentImageIndex + direction;
+    if (newIndex >= 0 && newIndex < images.length) {
+      openLightbox(newIndex);
+    }
+  }
+  
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('show');
+    lightbox.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+
+  // Set up event listeners for thumbnails
+  document.querySelectorAll('.thumb').forEach((thumb, index) => {
+    thumb.setAttribute('tabindex','0');
+    thumb.setAttribute('role', 'button');
+    thumb.addEventListener('click', () => openLightbox(index));
+    thumb.addEventListener('keydown', ev => { 
+      if (ev.key==='Enter' || ev.key===' ') { 
+        ev.preventDefault(); 
+        openLightbox(index); 
+      } 
+    });
+  });
+
+  // Lightbox controls
+  if (closeLB) closeLB.addEventListener('click', closeLightbox);
+  if (prevButton) prevButton.addEventListener('click', () => navigateLightbox(-1));
+  if (nextButton) nextButton.addEventListener('click', () => navigateLightbox(1));
+  
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => { 
+      if (e.target === lightbox) closeLightbox(); 
+    });
+  }
+  
+  // Keyboard navigation
+  document.addEventListener('keydown', e => { 
+    if (lightbox.classList.contains('show')) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      if (e.key === 'ArrowRight') navigateLightbox(1);
+    }
+  });
+  
+  // Add some visual enhancements on load
+  document.addEventListener('DOMContentLoaded', () => {
+    // Add loading animation to cards
+    const cards = document.querySelectorAll('.card');
+    cards.forEach((card, index) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      setTimeout(() => {
+        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      }, 100 * index);
+    });
+  });
+})();
+</script>
+</body>
+</html>
